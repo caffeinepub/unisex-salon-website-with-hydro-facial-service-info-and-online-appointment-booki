@@ -1,0 +1,33 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T13:45:53.967Z",
+  "summary": "The diff adds a new OwnerAppointmentsList component with a mobile card layout and actionable phone/email links, and updates OwnerPage with client-side sorting/filtering logic and new state for search. However, the diff summary is truncated, so some REQ-33 UI/empty-state behaviors cannot be fully verified from the provided evidence.",
+  "missing_requirements": [
+    {
+      "id": "REQ-33",
+      "requirement": "If no appointments match the search, show an empty-state message such as \"No matching appointments\".",
+      "reason": "OwnerPage.tsx defines filtering and a `hasSearchResults` flag, and OwnerAppointmentsList supports an `emptyMessage` prop, but the provided truncated diff does not show the UI wiring that displays a specific \"No matching appointments\" message when the search yields zero results.",
+      "evidence": [
+        "frontend/src/pages/OwnerPage.tsx",
+        "frontend/src/components/owner/OwnerAppointmentsList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "requirement": "A search input is visible on the Owner page after unlock.",
+      "reason": "OwnerPage.tsx introduces `searchQuery` state and filtering logic, but the truncated diff does not include the rendered JSX after unlocking that would confirm the search input is actually displayed.",
+      "evidence": [
+        "frontend/src/pages/OwnerPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.63,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+    "frontend/src/pages/OwnerPage.tsx",
+    "project_state.json"
+  ]
+}

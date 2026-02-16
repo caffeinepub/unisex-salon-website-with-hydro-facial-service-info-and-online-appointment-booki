@@ -1,0 +1,65 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T13:45:53.972Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-31",
+        "summary": "Update the Owner page (frontend/src/pages/OwnerPage.tsx) appointment list presentation to be easier to read and scan, while keeping the existing password-unlock behavior and the same underlying appointment data.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+          "frontend/src/pages/OwnerPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+          "frontend/src/pages/OwnerPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-32",
+        "summary": "Make contact fields in the Owner appointment list actionable: render phone numbers as tel: links and emails as mailto: links wherever they are displayed in the Owner appointment list.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/owner/OwnerAppointmentsList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/owner/OwnerAppointmentsList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-33",
+        "summary": "Add lightweight list controls on the Owner page to help find appointments: provide a client-side search input that filters appointments by customer name, phone, email, or service (case-insensitive).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/OwnerPage.tsx",
+          "frontend/src/components/owner/OwnerAppointmentsList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/OwnerPage.tsx",
+          "frontend/src/components/owner/OwnerAppointmentsList.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+    "frontend/src/pages/OwnerPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

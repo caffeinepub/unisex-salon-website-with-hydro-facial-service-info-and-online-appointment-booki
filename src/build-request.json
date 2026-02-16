@@ -1,0 +1,88 @@
+{
+  "kind": "build_request",
+  "title": "Adjust Owner page appointment list display",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-31",
+      "text": "Update the Owner page (frontend/src/pages/OwnerPage.tsx) appointment list presentation to be easier to read and scan, while keeping the existing password-unlock behavior and the same underlying appointment data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "yes you help me to  adjust how the list is displayed."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Owner page still shows the password prompt until the correct password is entered, and still shows the same error states and loading state.",
+        "After unlocking, the appointments list is presented with improved readability (clear visual separation per appointment, consistent spacing/typography, and no cramped columns).",
+        "The list remains usable on mobile widths without requiring horizontal scrolling (e.g., a stacked/card layout on small screens, while preserving a table-like layout on larger screens).",
+        "No changes are made to the Internet Identity admin dashboard page behavior/layout (frontend/src/pages/admin/AdminAppointmentsPage.tsx remains functionally unchanged)."
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Make contact fields in the Owner appointment list actionable: render phone numbers as tel: links and emails as mailto: links wherever they are displayed in the Owner appointment list.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "adjust how the list is displayed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a phone number in the Owner appointment list uses a tel: link.",
+        "Clicking an email address in the Owner appointment list uses a mailto: link.",
+        "If an appointment has no email, the UI does not render an empty email row/placeholder."
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Add lightweight list controls on the Owner page to help find appointments: provide a client-side search input that filters appointments by customer name, phone, email, or service (case-insensitive).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "adjust how the list is displayed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A search input is visible on the Owner page after unlock.",
+        "Typing filters the currently loaded appointments client-side (no backend changes required).",
+        "Clearing the search restores the full appointment list.",
+        "If no appointments match the search, show an empty-state message such as \"No matching appointments\"."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not change backend interfaces or add new backend methods for this request; implement list display adjustments purely in the frontend.",
+    "Keep all user-facing text in English."
+  ],
+  "nonGoals": [
+    "Changing the owner password value or authentication approach.",
+    "Adding appointment creation/editing/status update actions to the Owner page.",
+    "Modifying the Admin (Internet Identity) appointments dashboard behavior or permissions.",
+    "Introducing real-time updates (WebSockets) or external services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

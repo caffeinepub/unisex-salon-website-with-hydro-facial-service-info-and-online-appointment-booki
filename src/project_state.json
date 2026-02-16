@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 19,
+  "summary": "Website project for a unisex salon featuring hydro facial machine services and online appointment booking.",
+  "architectural_notes": [
+    "Business hours for appointment availability should be configurable; set default open time to 9:00 AM and close time to 10:00 PM, and format displayed slots as human-readable times (e.g., 9:00).",
+    "Display appointment time slots with AM/PM (e.g., \"9:00 AM\") in the UI; do not omit meridiem.",
+    "Booking \"Select Time\" UI should support a fixed set of hourly time options (09:00 AM through 08:00 PM) and display with leading zeros (e.g., 09:00 AM, 01:00 PM).",
+    "User requested an additional owner-only bookings page protected by a simple password (88664400) to view all appointment/customer booking details."
+  ],
+  "known_issues": [
+    "Service/category images (haircut, hair colour, etc.) are still not displayed/added as expected.",
+    "“Starting from” pricing text/labels are missing or not shown as requested.",
+    "Appointment slot/time labels are missing \"AM\"/\"PM\" (meridiem) in the displayed timings."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-marketing-website-for-a-unisex-salon-with-the-following-public-pages-sections-home-hero-key-highlights-services-including-a-dedicated-hydro-facial-machine-service-section-pricing-or-starting-from-prices-about-and-contact-address-phone-hours-contact-cta",
+      "title": "Create a responsive marketing website for a unisex salon with the following public pages/sections: Home (hero + key highlights), Services (including a dedicated Hydro Facial Machine service section), Pricing (or “Starting from” prices), About, and Contact (address/phone/hours + contact CTA).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-online-appointment-booking-flow-that-lets-a-customer-select-a-service-choose-a-date-and-time-and-submit-their-details-name-phone-email-optional-notes-optional-show-a-success-confirmation-and-an-error-state-if-the-slot-is-unavailable",
+      "title": "Implement an online appointment booking flow that lets a customer select a service, choose a date and time, and submit their details (name, phone, email optional, notes optional). Show a success confirmation and an error state if the slot is unavailable.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-appointment-availability-model-define-business-hours-configurable-constants-and-generate-selectable-time-slots-at-a-fixed-interval-e-g-30-minutes-only-allow-booking-within-business-hours-and-in-the-future",
+      "title": "Add a simple appointment availability model: define business hours (configurable constants) and generate selectable time slots at a fixed interval (e.g., 30 minutes). Only allow booking within business hours and in the future.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-an-admin-only-appointments-dashboard-protected-by-internet-identity-login-to-view-upcoming-appointments-and-basic-details-with-the-ability-to-mark-an-appointment-as-completed-cancelled",
+      "title": "Provide an admin-only appointments dashboard (protected by Internet Identity login) to view upcoming appointments and basic details, with the ability to mark an appointment as completed/cancelled.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-cohesive-visual-theme-for-the-salon-site-and-apply-it-consistently-colors-typography-spacing-buttons-cards-choose-a-warm-premium-gender-neutral-aesthetic-avoid-blue-purple-and-ensure-consistent-styling-across-all-pages-and-the-booking-flow",
+      "title": "Establish a cohesive visual theme for the salon site and apply it consistently (colors, typography, spacing, buttons, cards). Choose a warm, premium, gender-neutral aesthetic (avoid blue/purple) and ensure consistent styling across all pages and the booking flow.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-to-the-frontend-and-use-them-in-the-ui-logo-and-a-hero-banner-image-store-generated-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Add generated static image assets to the frontend and use them in the UI (logo and a hero/banner image). Store generated images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-restyle-the-site-to-visually-match-the-uploaded-reference-screenshots-a-dark-black-premium-background-warm-gold-accent-color-high-contrast-typography-rounded-cards-with-subtle-borders-shadows-and-consistent-spacing-across-header-sections-cards-and-buttons",
+      "title": "Restyle the site to visually match the uploaded reference screenshots: a dark/black premium background, warm gold accent color, high-contrast typography, rounded cards with subtle borders/shadows, and consistent spacing across header, sections, cards, and buttons.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-branding-and-visible-copy-to-match-the-reference-set-the-salon-name-to-big-boss-unisex-salon-in-the-header-footer-page-headings-where-appropriate-and-booking-confirmation-text-replace-serenity-salon",
+      "title": "Update branding and visible copy to match the reference: set the salon name to “Big Boss Unisex Salon” in the header, footer, page headings where appropriate, and booking confirmation text (replace “Serenity Salon”).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-redesign-the-home-page-hero-to-match-the-reference-layout-bold-headline-with-gold-highlighted-keyword-s-dark-overlay-on-the-hero-image-and-two-ctas-similar-to-the-screenshots-primary-book-your-appointment-secondary-explore-view-services",
+      "title": "Redesign the Home page hero to match the reference layout: bold headline with gold-highlighted keyword(s), dark overlay on the hero image, and two CTAs similar to the screenshots (primary: “Book Your Appointment”, secondary: “Explore/View Services”).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-convert-the-booking-page-into-a-3-step-wizard-that-matches-the-reference-flow-step-1-service-step-2-date-time-step-3-details-with-a-visible-step-indicator-stepper-and-next-back-controls-preserve-existing-booking-validation-slot-loading-and-error-handling",
+      "title": "Convert the booking page into a 3-step wizard that matches the reference flow: Step 1 (Service), Step 2 (Date & Time), Step 3 (Details), with a visible step indicator/stepper and Next/Back controls. Preserve existing booking validation, slot loading, and error handling.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-services-and-pricing-presentation-to-match-the-reference-s-premium-service-cards-style-use-image-backed-cards-for-key-services-categories-show-a-clear-starting-from-price-label-where-applicable-and-include-a-book-now-action-that-deep-links-to-book",
+      "title": "Update Services and Pricing presentation to match the reference’s “premium service cards” style: use image-backed cards for key services/categories, show a clear “Starting from …” price label where applicable, and include a “Book Now” action that deep-links to /book.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-generated-static-image-assets-for-the-new-service-category-card-images-and-ensure-they-are-stored-under-frontend-public-assets-generated-and-referenced-directly-by-the-frontend",
+      "title": "Use generated static image assets for the new service/category card images and ensure they are stored under frontend/public/assets/generated and referenced directly by the frontend.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-get-directions-action-on-the-contact-page-that-opens-google-maps-and-shows-directions-to-the-salon-address-in-a-new-tab-use-a-google-maps-directions-url-with-the-destination-set-to-the-salon-s-address-replace-the-current-map-placeholder-with-a-premium-map-style-section-card-that-includes-the-salon-address-text-and-a-prominent-get-directions-button",
+      "title": "Add a \"Get Directions\" action on the Contact page that opens Google Maps and shows directions to the salon address in a new tab (use a Google Maps Directions URL with the destination set to the salon’s address). Replace the current map placeholder with a premium map-style section/card that includes the salon address text and a prominent \"Get Directions\" button.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-visible-contact-details-to-match-the-provided-reference-details-across-the-contact-page-cards-sections-and-the-site-footer-contact-block-address-akra-maruti-gj-sh-5-sanjan-umbergaon-rd-umbergaon-town-valsad-gujarat-396170-phone-numbers-91-9662466262-and-91-9104223338-email-nitursen-gmail-com-hours-mon-sun-9-00-am-9-00-pm-ensure-phone-numbers-use-tel-links-and-email-uses-a-mailto-link",
+      "title": "Update visible contact details to match the provided reference details across the Contact page (cards/sections) and the site footer contact block: address \"Akra Maruti, GJ SH 5, Sanjan - Umbergaon Rd, Umbergaon Town, Valsad, Gujarat 396170\"; phone numbers \"+91 9662466262\" and \"+91 9104223338\"; email \"nitursen@gmail.com\"; hours \"Mon – Sun: 9:00 AM – 9:00 PM\". Ensure phone numbers use tel: links and email uses a mailto: link.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-missing-service-category-images-issue-for-haircut-hair-colour-and-other-service-cards-by-ensuring-the-referenced-generated-assets-under-assets-generated-load-correctly-on-services-and-pricing-pages-and-do-not-render-broken-images-if-an-image-fails-to-load-render-a-graceful-fallback-e-g-placeholder-block-with-service-name-that-matches-the-premium-theme",
+      "title": "Fix the missing service/category images issue for Haircut, Hair Colour, and other service cards by ensuring the referenced generated assets under /assets/generated load correctly on Services and Pricing pages (and do not render broken images). If an image fails to load, render a graceful fallback (e.g., placeholder block with service name) that matches the premium theme.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-starting-from-pricing-text-labels-are-displayed-consistently-wherever-service-category-cards-are-shown-including-services-and-pricing-cards-matching-the-premium-card-design-and-remaining-readable-on-top-of-images-sufficient-contrast",
+      "title": "Ensure \"Starting from\" pricing text/labels are displayed consistently wherever service category cards are shown (including Services and Pricing cards), matching the premium card design and remaining readable on top of images (sufficient contrast).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-displayed-salon-business-hours-throughout-the-frontend-to-show-9-00-am-10-00-pm-including-the-centralized-contact-configuration-and-any-pages-components-that-render-hours-from-it",
+      "title": "Update the displayed salon business hours throughout the frontend to show 9:00 AM – 10:00 PM (including the centralized contact configuration and any pages/components that render hours from it).",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-booking-flow-s-available-times-slot-ui-displays-each-available-slot-as-a-clear-time-label-in-the-format-like-9-00-am-hour-and-minutes-no-seconds-consistently-for-all-slots",
+      "title": "Ensure the booking flow’s “Available Times” slot UI displays each available slot as a clear time label in the format like '9:00 AM' (hour and minutes, no seconds), consistently for all slots.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-step-2-date-time-section-of-the-booking-wizard-to-visually-match-the-uploaded-schedule-reference-screenshot-screenshot-56-png-a-single-centered-schedule-card-titled-choose-date-time-that-contains-1-a-select-date-row-with-a-date-icon-label-and-a-full-width-date-input-style-control-dd-mm-yyyy-display-that-opens-a-calendar-picker-and-2-a-select-time-row-with-a-clock-icon-label-and-time-slot-buttons-presented-in-a-compact-grid-similar-to-the-reference",
+      "title": "Update the Step 2 (Date & Time) section of the booking wizard to visually match the uploaded schedule reference screenshot (Screenshot (56).png): a single centered schedule card titled \"Choose Date & Time\" that contains (1) a \"Select Date\" row with a date icon, label, and a full-width date input-style control (dd-mm-yyyy display) that opens a calendar picker, and (2) a \"Select Time\" row with a clock icon, label, and time-slot buttons presented in a compact grid similar to the reference.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adjust-step-2-time-slot-button-styling-to-match-the-reference-schedule-look-unselected-slots-appear-as-dark-neutral-outlined-buttons-the-selected-slot-appears-as-a-filled-high-contrast-state-using-the-existing-warm-gold-primary-theme-hover-focus-states-are-visible-and-accessible",
+      "title": "Adjust Step 2 time-slot button styling to match the reference schedule look: unselected slots appear as dark/neutral outlined buttons; the selected slot appears as a filled/high-contrast state using the existing warm-gold primary theme; hover/focus states are visible and accessible.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-step-2-navigation-controls-styling-to-match-the-reference-place-back-left-and-next-right-as-wide-rounded-pill-buttons-aligned-on-one-row-beneath-the-schedule-card-back-uses-a-dark-neutral-style-next-uses-the-gold-primary-style-with-strong-emphasis",
+      "title": "Update the Step 2 navigation controls styling to match the reference: place Back (left) and Next (right) as wide, rounded pill buttons aligned on one row beneath the schedule card; Back uses a dark/neutral style; Next uses the gold primary style with strong emphasis.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-shared-frontend-time-formatting-utility-so-it-consistently-produces-am-pm-output-regardless-of-browser-locale-quirks-and-ensure-all-slot-time-displays-in-the-booking-flow-use-this-utility-no-ad-hoc-formatting-that-could-drop-am-pm",
+      "title": "Update the shared frontend time formatting utility so it consistently produces AM/PM output regardless of browser/locale quirks, and ensure all slot/time displays in the booking flow use this utility (no ad-hoc formatting that could drop AM/PM).",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-booking-wizard-step-2-date-time-select-time-options-to-display-a-fixed-list-of-hourly-time-buttons-exactly-as-09-00-am-10-00-am-11-00-am-12-00-pm-01-00-pm-02-00-pm-03-00-pm-04-00-pm-05-00-pm-06-00-pm-07-00-pm-08-00-pm",
+      "title": "Update the booking wizard Step 2 (Date & Time) \"Select Time\" options to display a fixed list of hourly time buttons exactly as: 09:00 AM, 10:00 AM, 11:00 AM, 12:00 PM, 01:00 PM, 02:00 PM, 03:00 PM, 04:00 PM, 05:00 PM, 06:00 PM, 07:00 PM, 08:00 PM.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-keep-backend-driven-availability-enforcement-while-using-the-fixed-hourly-list-for-the-selected-date-each-of-the-12-fixed-hourly-time-options-must-reflect-whether-it-is-available-based-on-the-existing-getavailableslots-response-e-g-unavailable-options-are-disabled-and-not-selectable-while-available-options-are-selectable-and-set-selectedslot-appropriately",
+      "title": "Keep backend-driven availability enforcement while using the fixed hourly list: for the selected date, each of the 12 fixed hourly time options must reflect whether it is available based on the existing getAvailableSlots response (e.g., unavailable options are disabled and not selectable, while available options are selectable and set selectedSlot appropriately).",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-shared-time-slot-label-formatting-used-in-the-booking-step-2-time-buttons-so-it-can-produce-the-exact-required-display-format-with-a-two-digit-hour-e-g-09-00-am-01-00-pm-and-uppercase-am-pm",
+      "title": "Update the shared time-slot label formatting used in the booking Step 2 time buttons so it can produce the exact required display format with a two-digit hour (e.g., \"09:00 AM\", \"01:00 PM\") and uppercase AM/PM.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-new-frontend-page-named-owner-that-is-protected-by-a-password-prompt-and-after-successful-password-entry-displays-all-booked-appointment-details-on-that-page-only",
+      "title": "Create a new frontend page named \"Owner\" that is protected by a password prompt and, after successful password entry, displays all booked appointment details on that page only.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-the-new-owner-page-into-the-existing-frontend-routing-and-provide-a-discoverable-navigation-entry-labeled-owner-without-altering-the-existing-internet-identity-admin-dashboard-behavior",
+      "title": "Wire the new Owner page into the existing frontend routing and provide a discoverable navigation entry labeled \"Owner\" without altering the existing Internet Identity admin dashboard behavior.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-owner-page-frontend-src-pages-ownerpage-tsx-appointment-list-presentation-to-be-easier-to-read-and-scan-while-keeping-the-existing-password-unlock-behavior-and-the-same-underlying-appointment-data",
+      "title": "Update the Owner page (frontend/src/pages/OwnerPage.tsx) appointment list presentation to be easier to read and scan, while keeping the existing password-unlock behavior and the same underlying appointment data.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-contact-fields-in-the-owner-appointment-list-actionable-render-phone-numbers-as-tel-links-and-emails-as-mailto-links-wherever-they-are-displayed-in-the-owner-appointment-list",
+      "title": "Make contact fields in the Owner appointment list actionable: render phone numbers as tel: links and emails as mailto: links wherever they are displayed in the Owner appointment list.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-lightweight-list-controls-on-the-owner-page-to-help-find-appointments-provide-a-client-side-search-input-that-filters-appointments-by-customer-name-phone-email-or-service-case-insensitive",
+      "title": "Add lightweight list controls on the Owner page to help find appointments: provide a client-side search input that filters appointments by customer name, phone, email, or service (case-insensitive).",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website for a unisex salon including service info (hydro facial machine) and online appointment booking.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add a 'Get Direction' action/link that opens Google Maps and shows directions to the salon location.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Update appointment slot display to show formatted times (e.g., \"9:00\") and set business hours to 9:00 AM–10:00 PM for slot generation/availability.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Update backend business hours used for availability and validation so the salon is open from 9:00 AM to 10:00 PM (local time), ensuring getAvailableSlots generates slots starting at 9:00 AM and ending before 10:00 PM, and createAppointment rejects bookings outside 9:00 AM–10:00 PM.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add a schedule (\"shedule\") UI/layout as per the user's intended example (requires clarification of the exact reference/format).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Ensure all appointment time slot labels displayed to customers include the meridiem (AM/PM) in English, so times render like \"9:00 AM\" / \"9:30 PM\" instead of \"9:00\".",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Update the booking Step 2 \"Select Time\" options to show a fixed hourly list: 09:00 AM, 10:00 AM, 11:00 AM, 12:00 PM, 01:00 PM, 02:00 PM, 03:00 PM, 04:00 PM, 05:00 PM, 06:00 PM, 07:00 PM, 08:00 PM (with leading zeros as shown).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add an owner-only page that lists all booked appointment/customer details, protected by a password (set to 88664400).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add a backend API that allows the salon owner to fetch all appointment details using a fixed password set to \"88664400\".",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Adjust the Owner page appointment list display/layout to match the owner's expectations (improve how booking details are presented).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Unisex salon website with hydro facial service info and online appointment booking",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

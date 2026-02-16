@@ -1,2 +1,3 @@
-# unisex-salon-website-with-hydro-facial-service-info-and-online-appointment-booki
-Exported from Caffeine project: Unisex salon website with hydro facial service info and online appointment booking
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

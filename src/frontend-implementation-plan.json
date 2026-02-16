@@ -1,0 +1,67 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Owner page appointment list readability, actions, and search",
+  "requirements": [
+    {
+      "id": "REQ-31",
+      "summary": "Improve OwnerPage appointment list layout for readability and responsive scanning while preserving existing unlock, loading, and error behavior and using the same appointment data.",
+      "acceptanceCriteria": [
+        "Owner page still shows the password prompt until the correct password is entered, and still shows the same error states and loading state.",
+        "After unlocking, the appointments list is presented with improved readability (clear visual separation per appointment, consistent spacing/typography, and no cramped columns).",
+        "The list remains usable on mobile widths without requiring horizontal scrolling (e.g., a stacked/card layout on small screens, while preserving a table-like layout on larger screens).",
+        "No changes are made to the Internet Identity admin dashboard page behavior/layout (frontend/src/pages/admin/AdminAppointmentsPage.tsx remains functionally unchanged)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Owner appointments list component that renders a responsive layout (stacked card layout on small screens; table-like layout on larger screens) with clear per-appointment visual separation and consistent spacing/typography. Use shadcn-ui building blocks (e.g., Card, Badge, Table) to implement the layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OwnerPage.tsx",
+          "operation": "modify",
+          "description": "Refactor the unlocked view to render the new OwnerAppointmentsList component instead of the current single table, while keeping the existing password prompt, unlock logic, and the current loading/error UI states intact. Ensure mobile layout avoids horizontal scrolling by using the list component's stacked/card presentation for small breakpoints. Use existing shadcn-ui components already imported/available. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Make phone and email contact fields actionable in the Owner appointment list, avoiding empty placeholders for missing email.",
+      "acceptanceCriteria": [
+        "Clicking a phone number in the Owner appointment list uses a tel: link.",
+        "Clicking an email address in the Owner appointment list uses a mailto: link.",
+        "If an appointment has no email, the UI does not render an empty email row/placeholder."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+          "operation": "modify",
+          "description": "Render appointment phone values as tel: links and appointment email values (when present) as mailto: links in both mobile and desktop variants of the Owner list. Ensure the email line/row is conditionally rendered only when email exists (no empty placeholders). Use existing shadcn-ui typography/layout patterns as appropriate. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Add a client-side search input on the unlocked Owner page to filter loaded appointments by customer name, phone, email, or service (case-insensitive), with an empty-state message for no matches.",
+      "acceptanceCriteria": [
+        "A search input is visible on the Owner page after unlock.",
+        "Typing filters the currently loaded appointments client-side (no backend changes required).",
+        "Clearing the search restores the full appointment list.",
+        "If no appointments match the search, show an empty-state message such as \"No matching appointments\"."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OwnerPage.tsx",
+          "operation": "modify",
+          "description": "Add a search input (using the existing shadcn-ui Input component) that appears only after unlock. Maintain search state, compute a case-insensitive filtered appointments list (matching customerName, phone, email, service), and pass the filtered results to the appointments list rendering. When the filtered list is empty (but the underlying loaded list is not), show an English empty-state message like \"No matching appointments\". Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/owner/OwnerAppointmentsList.tsx",
+          "operation": "modify",
+          "description": "Update the list component API (props) to accept the already-filtered appointment array and optionally a flag/message to display an empty state for \"no matches\" distinct from \"no appointments yet\", ensuring consistent behavior across mobile and desktop variants. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
